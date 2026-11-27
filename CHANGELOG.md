@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-11-27
+
+- Добавлен скилл методики documentation-style: правила ведения текстов проекта - документация, комментарии в коде, докстринги, CHANGELOG
+
 ## 2026-11-02
 
 - Репозиторий создан: шесть общих скиллов агентов - github-workflow, sourcecraft-workflow, yc-postgresql, postgresql-dump, postgresql-restore, browser-screenshots

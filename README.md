@@ -42,6 +42,7 @@ npx skills update -p     # обновить скиллы проекта
 | browser-screenshots | Скриншоты страниц сайта: headless Chrome, playwright, PIL |
 | fix-typography | Автозамена запрещенных символов типографики в текстовых файлах |
 | unwrap-markdown | Развертывание жестких переносов строк в Markdown: абзац - одна строка |
+| documentation-style | Правила ведения текстов: документация, комментарии в коде, докстринги, CHANGELOG |
 
 ## Разработка репозитория
 
