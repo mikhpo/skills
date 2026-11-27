@@ -97,6 +97,6 @@ if [ ! -s "$output" ]; then
     exit 3
 fi
 
-# Результат - одна структурированная строка в stdout; диагностика - в stderr.
+# Результат - одна структурированная строка в stdout. Диагностика - в stderr.
 size_bytes=$(wc -c < "$output" | tr -d ' ')
 printf 'dump_path=%s\tdatabase=%s\tsize_bytes=%s\n' "$output" "$dbname" "$size_bytes"

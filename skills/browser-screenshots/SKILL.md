@@ -16,9 +16,9 @@ description: "Скриншоты страниц сайта - dev-сервер и
 ## Подготовка окружения
 
 1. Поднять dev-сервер проекта по его инструкциям и определить его адрес и порт.
-2. После правок фронтенда пересобрать бандл, если дев-сервер не делает этого сам - автоперезагрузка бэкенда фронтенд-код не подхватывает.
-3. При пустой базе сгенерировать демо-данные средствами проекта, если они предусмотрены.
-4. Домен продакшена брать без подключения к серверу: homepage репозитория GitHub - `gh repo view --json homepageUrl`. Альтернативы: Sitemap-URL в robots.txt, `DOMAIN_NAME` в .env на сервере. Перед съемкой проверить живость: `curl -sS -o /dev/null -w "%{http_code}\n" "https://<домен>/"` - ожидать 200.
+2. Если дев-сервер не пересобирает бандл сам, то после правок фронтенда выполнить сборку: автоперезагрузка бэкенда фронтенд-код не подхватывает.
+3. Если в проекте предусмотрены средства генерации демо-данных, то при пустой базе сгенерировать их.
+4. Домен продакшена брать без подключения к серверу: homepage репозитория возвращает `gh repo view --json homepageUrl`. Альтернативы: Sitemap-URL в robots.txt, `DOMAIN_NAME` в .env на сервере. Перед съемкой проверить живость командой `curl -sS -o /dev/null -w "%{http_code}\n" "https://<домен>/"`, ожидая код 200.
 
 ## One-shot headless Chrome
 
@@ -26,14 +26,14 @@ description: "Скриншоты страниц сайта - dev-сервер и
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=12000 --window-size=1400,900 --screenshot=<path>.png "<URL>"
 ```
 
-- `--virtual-time-budget=12000` дает странице выполнить клиентские выборки API до снимка; увеличивать при медленных запросах
-- `--window-size` задает вьюпорт: 1400x900 для десктопа; для высокого кадра увеличивать высоту
+- `--virtual-time-budget=12000` дает странице выполнить клиентские выборки API до снимка. Увеличивать значение при медленных запросах
+- `--window-size` задает вьюпорт: 1400x900 для десктопа. Для высокого кадра увеличивать высоту
 - Кириллицу в query-параметрах кодировать: `python3 -c "import urllib.parse; print(urllib.parse.quote('путешествие'))"`
-- На Linux путь к бинарнику другой (`google-chrome` или `chromium`); флаги те же
+- На Linux путь к бинарнику другой (`google-chrome` или `chromium`). Флаги те же
 
 ## Python + Playwright
 
-Playwright устанавливается в окружение проекта (pip/uv); браузеры скачиваются командой `playwright install` в `~/Library/Caches/ms-playwright` (macOS). Скрипты запускать из каталога проекта: `uv run python <скрипт>.py`.
+Playwright устанавливается в окружение проекта (pip/uv). Браузеры скачиваются командой `playwright install` в `~/Library/Caches/ms-playwright` (macOS). Скрипты запускать из каталога проекта: `uv run python <скрипт>.py`.
 
 Эталонный скрипт мобильной съемки с раскрытием гамбургер-меню:
 
@@ -53,10 +53,10 @@ with sync_playwright() as p:
     browser.close()
 ```
 
-- Готовые профили устройств: `p.devices["iPhone 13"]`, `p.devices["Pixel 7"]` и другие; ручная настройка - `new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)`
-- Полная страница: `page.screenshot(full_page=True)`; отдельный элемент: `page.locator(".navbar").screenshot(path=...)`
+- Готовые профили устройств: `p.devices["iPhone 13"]`, `p.devices["Pixel 7"]` и другие. Ручная настройка: `new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)`
+- Полная страница: `page.screenshot(full_page=True)`. Отдельный элемент: `page.locator(".navbar").screenshot(path=...)`
 - Системный Chrome вместо скачанного chromium: `p.chromium.launch(channel="chrome", headless=True)`
-- Ожидание загрузки данных страницы: `wait_until="networkidle"`; ожидание анимаций после клика: `page.wait_for_timeout(900)`
+- Ожидание загрузки данных страницы: `wait_until="networkidle"`. Ожидание анимаций после клика: `page.wait_for_timeout(900)`
 
 ## Постобработка PIL
 
