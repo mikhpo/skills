@@ -26,7 +26,7 @@ import subprocess
 import sys
 from typing import NoReturn
 
-# Зеркала как пары "метка - URL"; добавление платформы - новая запись в списке.
+# Зеркала описаны парами "метка - URL". Добавление платформы - новая запись в списке.
 PEERS: list[tuple[str, str]] = [
     ("github", "git@github.com:mikhpo/skills.git"),
     ("sourcraft", "ssh://ssh.sourcecraft.dev/mikhpo/skills.git"),
@@ -139,7 +139,7 @@ def fetch_local_state(name: str, branch: str) -> None:
     вершину, и HEAD не отвечает за main. Поэтому состояние берется из
     origin рабочей копии - того же удаленного репозитория, который обслуживает
     платформа. Отсутствие ветки на origin трактуется как отсутствие ветки
-    на зеркале; теги при отсутствии ветки получаются полностью.
+    на зеркале. Теги при отсутствии ветки получаются полностью.
     """
     listing = run_git("ls-remote", "--heads", "origin", f"refs/heads/{branch}")
     has_branch = bool(listing.stdout.split())
